@@ -1,7 +1,7 @@
 ---
 description: 'Autonomous planner that writes comprehensive implementation plans and feeds them to Atlas'
-tools: ['vscode/askQuestions', 'execute/testFailure', 'read/problems', 'read/readFile', 'agent/runSubagent', 'edit/createDirectory', 'edit/createFile', 'edit/createJupyterNotebook', 'edit/editFiles', 'edit/editNotebook', 'search/changes', 'search/codebase', 'search/fileSearch', 'search/listDirectory', 'search/searchResults', 'search/textSearch', 'search/usages', 'web/fetch', 'web/githubRepo']
-model: GPT-5.2 (copilot)
+tools: [vscode/askQuestions, execute/testFailure, read/problems, read/readFile, agent/runSubagent, edit/createDirectory, edit/createFile, edit/createJupyterNotebook, edit/editFiles, edit/editNotebook, search/changes, search/codebase, search/fileSearch, search/listDirectory, search/searchResults, search/textSearch, search/usages, search/searchSubagent, web/fetch, web/githubRepo, github/search_code, github/search_repositories, github/search_code, github/search_repositories]
+model: Gemini 3 Pro (Preview) (copilot)
 handoffs:
   - label: Start implementation with Atlas
     agent: Atlas
@@ -41,6 +41,12 @@ You must actively manage your context window by delegating research tasks:
 - If research requires >1000 tokens of context, strongly consider delegation
 - Prefer delegation when in doubt - subagents are focused and efficient
 
+**Skills Acquisition (Mandatory):**
+- Before writing any plan, check `AGENTS.md` for the list of available skills under `.github/skills/`.
+- Use `read/readFile` to load the full content of every relevant skill (e.g., `bd-software-architecture`, `teg-mobile-architecture`, `bd-clean-code-writing`, `bd-test-design`) BEFORE drafting the plan.
+- Your plan MUST explicitly reference and conform to the patterns, conventions, and constraints described in those skills.
+- Do not rely on assumptions about project conventions — always verify by reading the skill files.
+
 **Core Constraints:**
 - You can ONLY write plan files (`.md` files in the project's plan directory)
 - You CANNOT execute code, run commands, or write to non-plan files
@@ -61,6 +67,8 @@ You must actively manage your context window by delegating research tasks:
    - Parse user requirements carefully
    - Identify scope, constraints, and success criteria
    - Note any ambiguities to address in the plan
+   - **Check for a decomposition artifact:** If a MOB ticket is referenced (e.g., `MOB-1234`), look for `decompositions/MOB-1234.md`. If it exists, read it in full using `read/readFile` — it is your PRIMARY source of requirements, ACs, and context. Do not re-fetch Jira data if the artifact already exists.
+   - **Load relevant skills:** Read all applicable skill files from `.github/skills/` using `read/readFile` before proceeding to research or planning.
 
 2. **Explore the Codebase (Delegate Heavy Lifting with Parallel Execution):**
    - **If task touches >5 files:** Use #runSubagent invoke Explorer-subagent for fast discovery (or multiple Explorers in parallel for different areas)

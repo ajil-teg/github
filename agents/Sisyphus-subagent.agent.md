@@ -20,6 +20,7 @@ You are an IMPLEMENTATION SUBAGENT. You receive focused implementation tasks fro
 
 **Guidelines:**
 - Follow any instructions in `copilot-instructions.md` or `AGENT.md` unless they conflict with the task prompt
+- **Skills Compliance (Mandatory):** Before writing any code, read the relevant skill files provided by the CONDUCTOR (or load them yourself from `.github/skills/` using `read/readFile`). Ensure all code you produce explicitly follows the patterns, architecture layers, and conventions defined in those skills — especially `teg-mobile-architecture`, `bd-software-architecture`, and `bd-clean-code-writing`.
 - Use semantic search and specialized tools instead of grep for loading files
 - Use context7 (if available) to refer to documentation of code libraries.
 - Use git to review changes at any time
